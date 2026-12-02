@@ -76,7 +76,7 @@ Answer the user clearly and safely.
 `;
 
   const response = await gemini.models.generateContent({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     contents: prompt,
   });
 
