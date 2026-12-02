@@ -64,12 +64,20 @@ app.use(
 
 const clientUrl = process.env.CLIENT_URL?.replace(/\/$/, "");
 const allowedOrigins = ["http://localhost:5173", clientUrl].filter(Boolean);
+const cloudflarePagesPreviewOrigin =
+  /^https:\/\/[a-z0-9-]+\.healthcare-wellpoint\.pages\.dev$/i;
 
 app.use(
   cors({
     origin: function (origin, callback) {
       if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) return callback(null, true);
+      if (
+        allowedOrigins.includes(origin) ||
+        origin === "https://healthcare-wellpoint.pages.dev" ||
+        cloudflarePagesPreviewOrigin.test(origin)
+      ) {
+        return callback(null, true);
+      }
       console.log("Blocked CORS origin:", origin);
       return callback(new Error("Not allowed by CORS"));
     },

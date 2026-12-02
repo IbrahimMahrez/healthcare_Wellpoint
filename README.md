@@ -433,7 +433,7 @@ To preview the production build locally:
 npm run preview
 ```
 
-For production deployment, configure the frontend API URL to point to your deployed backend.
+For production deployment, configure the frontend API URL to point to your deployed backend and set the backend `CLIENT_URL` on Render to the production frontend origin. Cloudflare Pages preview URLs under `healthcare-wellpoint.pages.dev` are also allowed by the backend CORS configuration.
 
 ---
 
